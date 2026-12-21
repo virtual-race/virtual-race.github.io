@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Race | Simuladores de carreras en Luján de Cuyo</title>
+<meta name="description" content="Simuladores de carreras, PlayStation 5, realidad virtual, torneos y cumpleaños en Luján de Cuyo, Mendoza. Reservá tu experiencia en Virtual Race.">
+<!-- Propuesta conceptual: quitar "noindex" recién cuando el sitio se apruebe y salga publicado -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070B">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Virtual Race">
+<meta property="og:title" content="Virtual Race. No es solo una carrera.">
+<meta property="og:description" content="Velocidad, precisión y adrenalina. Simuladores de carreras en Luján de Cuyo, Mendoza.">
+<!-- Si cambia el dominio, actualizar esta URL -->
+<meta property="og:image" content="https://virtual-race.github.io/assets/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- Logo oficial, vectorizado sobre el archivo original -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="vr-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a7f8d"/><stop offset="1" stop-color="#064a57"/>
+    </linearGradient>
+    <symbol id="vr" viewBox="400 304 402 224">
+      <path fill="url(#vr-fill)" d="M416 342.5 500 511H527L601 358H716.5A25 25 0 0 1 716.5 408H613V448H666Q676 448 681 456L718 516 762 506 721 446.5C767 446.500 787 420 787 383 787 346 767 320.5 722 320.5H577L514 452 449 319Z"/>
+      <g fill="none" stroke="#B9F6FA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M404 342.5H416L500 511H527L601 358H716.5A25 25 0 0 1 716.5 408H613"/>
+        <path d="M449 319 514 452 577 320.5H722C767 320.5 787 346 787 383 787 420 767 446.500 721 446.5L762 506H798"/>
+        <path d="M613 448H666Q676 448 681 456L718 516"/>
+      </g>
+    </symbol>
+    <!-- Tiras LED reales de la foto del hero, en coordenadas de la foto -->
+    <g id="leds" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path id="led-techo" pathLength="1000" d="M400 205 440 290 520 375 690 585 775 700 918 884 1361 886 1451 820 2031 405 2422 165"/>
+      <path id="led-piso" pathLength="1000" d="M1306 1636H1341L1451 1856"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <svg viewBox="0 0 1211 908" preserveAspectRatio="xMidYMid slice">
+    <path class="loader-fill" fill="url(#vr-fill)" d="M416 342.5 500 511H527L601 358H716.5A25 25 0 0 1 716.5 408H613V448H666Q676 448 681 456L718 516 762 506 721 446.5C767 446.500 787 420 787 383 787 346 767 320.5 722 320.5H577L514 452 449 319Z"/>
+    <g class="loader-line" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path pathLength="1" d="M-1200 342.5H416L500 511H527L601 358H716.5A25 25 0 0 1 716.5 408H613"/>
+      <path pathLength="1" d="M449 319 514 452 577 320.5H722C767 320.5 787 346 787 383 787 420 767 446.500 721 446.5L762 506H2400"/>
+      <path pathLength="1" d="M613 448H666Q676 448 681 456L718 516"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Transición entre secciones: js/transitions.js -->
+<div class="warp" id="warp" aria-hidden="true"><div class="warp-in"><div class="warp-sk"></div></div><div class="warp-glow"><i></i></div><i class="warp-edge"></i></div>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#inicio" aria-label="Virtual Race, ir al inicio">
+    <svg class="brand-mark" aria-hidden="true"><use href="#vr"/></svg>
+    <span>VIRTUAL RACE</span>
+  </a>
+  <nav class="nav-links" id="menu" aria-label="Principal">
+    <a href="#experiencia">Experiencia</a>
+    <a href="#simuladores">Simuladores</a>
+    <a href="#planes">Planes</a><a href="#galeria">Galería</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a class="btn btn-line" data-reserva href="#ubicacion">Reservar experiencia</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<main id="contenido">
+
+  <!-- 01 HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-media" id="heroMedia" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 760px) and (orientation: portrait)" srcset="assets/images/hero-m.webp">
+        <img class="hero-on" src="assets/images/hero.webp" width="2422" height="1540" alt="" fetchpriority="high">
+      </picture>
+      <svg class="hero-leds leds-d" viewBox="0 600 2422 1540" preserveAspectRatio="xMidYMid slice"><use class="led-halo" href="#leds"/><use class="led-core" href="#leds"/></svg>
+      <svg class="hero-leds leds-m" viewBox="330 300 1250 2700" preserveAspectRatio="xMidYMid slice"><use class="led-halo" href="#leds"/><use class="led-core" href="#leds"/></svg>
+      <div class="hero-off"></div>
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="hero-body wrap">
+      <p class="tag hero-in">EL PRÓXIMO NIVEL DE LAS CARRERAS</p>
+      <h1><span class="ln"><span>NO ES SOLO</span></span> <span class="ln"><span>UNA CARRERA.</span></span></h1>
+      <div class="hero-foot hero-in">
+        <p class="lead">Es velocidad, precisión y adrenalina. Entrá en una experiencia de conducción donde cada curva cuenta.</p>
+        <div class="actions">
+          <a class="btn btn-full" data-reserva href="#ubicacion">VIVIR LA EXPERIENCIA</a>
+          <a class="btn btn-line" href="#intro">DESCUBRIR VIRTUAL RACE</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud wrap" aria-hidden="true">
+      <span class="hud-xy">X <b id="hx">000.0</b> Y <b id="hy">000.0</b></span>
+      <span class="hud-scroll"><i></i></span>
+      <span class="hud-sector">Largada</span>
+    </div>
+  </section>
+
+  <div class="course" id="course">
+    <svg class="racing-line" id="racingLine" aria-hidden="true"><path class="rl-base"/><path class="rl-glow"/><path class="rl-core"/><circle class="rl-head" r="4"/></svg>
+
+    <!-- 02 INTRODUCCIÓN -->
+    <section class="intro" id="intro">
+      <div class="wrap intro-grid">
+        <figure class="intro-photo wipe">
+          <img data-parallax src="assets/images/intro.webp" width="1200" height="1015" loading="lazy" alt="Techo del local con una trama de luces LED hexagonales y el logo de Virtual Race al fondo">
+        </figure>
+        <div class="intro-text">
+          <h2 class="lines"><span class="ln"><span>EL MUNDO REAL.</span></span> <span class="ln"><span>UNA NUEVA</span></span> <span class="ln"><span>DIMENSIÓN.</span></span></h2>
+          <p class="lead fade">Sentí cada curva, dominá cada trazada y llevá tu pasión por las carreras a otro nivel.</p>
+        </div>
+        <svg class="intro-hex" viewBox="0 0 420 260" aria-hidden="true"><path pathLength="1" d="M0 130H70L105 69H175L210 130 175 191H105L70 130M210 130H280L315 69H385L420 130M210 130 245 191 210 252H140L105 191M280 130 315 191H385"/></svg>
+      </div>
+    </section>
+
+    <!-- 03 SIMULADORES -->
+    <section class="sims" id="simuladores">
+      <div class="wrap sims-grid">
+        <h2 class="lines"><span class="ln"><span>TU CABINA.</span></span> <span class="ln"><span>TU CIRCUITO.</span></span> <span class="ln"><span>TU DESAFÍO.</span></span></h2>
+
+        <div class="cards">
+        <article class="card card-a">
+          <img src="assets/images/sim-butaca.webp" width="1120" height="505" loading="lazy" alt="Dos simuladores vistos desde atrás, con butaca deportiva, volante y pedalera">
+          <div class="card-text"><span class="num" aria-hidden="true">01</span><div><h3>LA CABINA</h3><p>Butaca, volante y pedalera. Te sentás, te acomodás y la largada es tuya.</p></div></div>
+        </article>
+        <article class="card card-b">
+          <img src="assets/images/sim-grilla.webp" width="850" height="930" loading="lazy" alt="Fila de simuladores uno al lado del otro en la sala">
+          <div class="card-text"><span class="num" aria-hidden="true">02</span><div><h3>LA GRILLA</h3><p>Los puestos, uno al lado del otro. El rival está a un metro.</p></div></div>
+        </article>
+        <article class="card card-c">
+          <img src="assets/images/sim-pantalla.webp" width="900" height="785" loading="lazy" alt="Pantalla de un simulador con vista desde el interior del auto, en plena carrera">
+          <div class="card-text"><span class="num" aria-hidden="true">03</span><div><h3>LA PISTA</h3><p>La vista del piloto, de frente. Lo único que queda es encontrar la trazada.</p></div></div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 EXPERIENCIA -->
+    <section class="exp" id="experiencia">
+      <div class="wrap">
+        <h2 class="lines"><span class="ln"><span>MÁS QUE CONDUCIR.</span></span> <span class="ln"><span>ES SENTIRLO.</span></span></h2>
+        <div class="pillars">
+          <article class="pillar draw">
+            <svg viewBox="0 0 200 150" aria-hidden="true"><path pathLength="1" d="M8 12H192V138H8Z"/><path pathLength="1" d="M40 34H160V104H40Z"/><path pathLength="1" d="M70 52H130V84H70Z"/><path pathLength="1" class="hot" d="M8 138 92 84M192 138 108 84"/><path pathLength="1" d="M8 12 70 52M192 12 130 52"/></svg>
+            <h3><span class="num">01</span> INMERSIÓN</h3>
+            <p>Una experiencia visual que te conecta con cada detalle de la pista.</p>
+          </article>
+          <article class="pillar draw">
+            <svg viewBox="0 0 200 150" aria-hidden="true"><g class="wheel"><path pathLength="1" d="M62 20H138C160 20 168 44 168 75 168 108 158 130 138 130H124L114 112H86L76 130H62C42 130 32 108 32 75 32 44 40 20 62 20Z"/><path pathLength="1" d="M64 36H136C148 36 152 54 152 68H48C48 54 52 36 64 36Z"/><path pathLength="1" d="M48 82H76L86 98H114L124 82H152"/><path pathLength="1" class="hot" d="M88 20V28H112V20"/></g></svg>
+            <h3><span class="num">02</span> PRECISIÓN</h3>
+            <p>Control, concentración y técnica en cada movimiento.</p>
+          </article>
+          <article class="pillar draw">
+            <svg viewBox="0 0 200 150" aria-hidden="true"><path pathLength="1" d="M4 138H52L104 44H150"/><path pathLength="1" class="hot" d="M4 116H40L92 22H150"/><path pathLength="1" d="M150 8V64M150 8H192V64H150M164 8V64M178 8V64M150 22H192M150 36H192M150 50H192"/></svg>
+            <h3><span class="num">03</span> COMPETENCIA</h3>
+            <p>Desafiá tus propios límites y disfrutá de la pasión por correr.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANES: torneo, cumpleaños, PlayStation 5 y realidad virtual -->
+    <section class="plans" id="planes">
+      <div class="wrap">
+        <h2 class="lines"><span class="ln"><span>HAY MÁS DE UNA</span></span> <span class="ln"><span>FORMA DE JUGAR.</span></span></h2>
+
+        <!-- Este bloque se oculta solo si "torneo" queda en null en js/config.js -->
+        <article class="cup" id="torneo">
+          <div class="cup-photo frame"><img src="assets/images/g-podio.webp" width="1211" height="907" loading="lazy" alt="Trofeos con forma de neumático del primer, segundo y tercer lugar del Torneo Virtual Race"></div>
+          <div class="cup-text">
+            <p class="tag" data-dato="torneoEstado"></p>
+            <h3 data-dato="torneoNombre"></h3>
+            <ol class="steps draw">
+              <li><b>Te anotás</b><span>Dejás tus datos, sin compromiso.</span></li>
+              <li><b>Practicás</b><span>Venís al local y conocés el auto.</span></li>
+              <li><b>Clasificás</b><span>Tu tiempo define la categoría en la que corrés.</span></li>
+            </ol>
+            <a class="btn btn-full" data-torneo href="#ubicacion">PREINSCRIBIRME</a>
+          </div>
+        </article>
+
+        <div class="plans-grid">
+          <article class="card plan-cumple">
+            <img src="assets/images/g-mesa.webp" width="800" height="1162" loading="lazy" alt="Mesa larga del salón, con el logo de Virtual Race al fondo y las luces hexagonales reflejadas en el piso">
+            <div class="card-text"><h3>CUMPLEAÑOS</h3><p>Simuladores, mesa larga y tus amigos. Contanos cuántos son y qué día.</p><a class="btn btn-full" data-cumple href="#ubicacion">CONSULTAR FECHA</a></div>
+          </article>
+          <article class="card plan-ps5">
+            <img src="assets/images/ps5.webp" width="1000" height="1126" loading="lazy" alt="Pantalla grande con un partido en juego y una PlayStation 5 con el logo VR montada en la pared">
+            <div class="card-text"><h3>PLAYSTATION 5</h3><p>Sillón, pantalla grande y revancha asegurada.</p><a class="go" data-wa="Hola, quiero reservar PlayStation 5 en Virtual Race." href="#ubicacion">Reservar PlayStation 5</a></div>
+          </article>
+          <article class="card plan-vr">
+            <svg class="visor draw" viewBox="0 0 520 300" aria-hidden="true">
+              <path pathLength="1" d="M0 96H92L118 44M402 236 426 188H520"/>
+              <path pathLength="1" d="M118 44H398C424 44 440 62 440 88V176C440 206 422 226 394 226H338C318 226 306 216 296 200L284 180C276 166 244 166 236 180L224 200C214 216 202 226 182 226H126C98 226 80 206 80 176V88C80 62 94 44 118 44Z"/>
+              <path pathLength="1" d="M80 104 40 118V160L80 172M440 104 480 118V160L440 172"/>
+              <path pathLength="1" d="M118 70H396C408 70 414 78 414 90V170C414 190 404 200 388 200H344C332 200 326 196 320 186L304 160C288 134 232 134 216 160L200 186C194 196 188 200 176 200H132C116 200 106 190 106 170V90C106 78 110 70 118 70Z"/>
+              <path pathLength="1" class="hot" d="M132 172 232 108M388 172 288 108M150 178H196M324 178H370"/>
+            </svg>
+            <div class="card-text"><h3>REALIDAD VIRTUAL</h3><p>Te ponés el visor y la sala desaparece.</p><a class="go" data-wa="Hola, quiero reservar una experiencia de realidad virtual en Virtual Race." href="#ubicacion">Reservar realidad virtual</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 GALERÍA -->
+    <section class="gal" id="galeria">
+      <div class="wrap">
+        <h2 class="lines"><span class="ln"><span>LA EXPERIENCIA</span></span> <span class="ln"><span>DESDE ADENTRO.</span></span></h2>
+        <div class="gal-grid" id="galGrid">
+          <button class="g-sala"><img src="assets/images/g-sala.webp" width="1300" height="1433" loading="lazy" alt="La sala completa: simuladores en fila, tiras LED en el techo y el logo VR en la pared" data-cap="La sala"></button>
+          <button class="g-moza"><img src="assets/images/g-moza.webp" width="1100" height="970" loading="lazy" alt="Pared iluminada en azul con un simulador en carrera" data-cap="En plena vuelta"></button>
+          <button class="g-volante"><img src="assets/images/g-volante.webp" width="900" height="1020" loading="lazy" alt="Detalle del volante y la pedalera metálica de un simulador" data-cap="Volante y pedalera"></button>
+          <button class="g-neon"><img src="assets/images/g-neon.webp" width="1000" height="1075" loading="lazy" alt="Mostrador con el logo VR en neón y su reflejo en el piso" data-cap="El neón del mostrador"></button>
+          <button class="g-logo"><img src="assets/images/g-logo.webp" width="1100" height="771" loading="lazy" alt="Logo de Virtual Race en relieve sobre la pared, bajo una tira LED" data-cap="La marca en la pared"></button>
+          <button class="g-techo"><img src="assets/images/g-techo.webp" width="1200" height="697" loading="lazy" alt="Tiras LED encendidas en el techo de la sala" data-cap="La luz del techo"></button>
+          <button class="g-palanca"><img src="assets/images/g-palanca.webp" width="1000" height="678" loading="lazy" alt="Palanca de un simulador recortada sobre la luz LED del piso" data-cap="La palanca, a contraluz"></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 06 LLAMADO A LA ACCIÓN -->
+  <section class="cta" id="correr">
+    <canvas id="track" aria-hidden="true"></canvas>
+    <div class="cta-body wrap">
+      <h2 class="lines"><span class="ln"><span>¿ESTÁS LISTO</span></span> <span class="ln"><span>PARA CORRER?</span></span></h2>
+      <p class="lead fade">Tu próxima experiencia comienza acá.</p>
+      <a class="btn btn-full btn-xl fade" id="ctaBtn" data-reserva href="#ubicacion">QUIERO CORRER</a>
+    </div>
+  </section>
+
+  <!-- 07 UBICACIÓN Y CONTACTO -->
+  <section class="loc" id="ubicacion">
+    <div class="wrap loc-grid">
+      <div>
+        <h2 class="lines"><span class="ln"><span>ENCONTRANOS.</span></span> <span class="ln"><span>VIVÍ LA</span></span> <span class="ln"><span>EXPERIENCIA.</span></span></h2>
+        <!-- Los datos se editan en js/config.js -->
+        <dl class="data fade">
+          <div><dt>Dirección</dt><dd data-dato="direccion"></dd></div>
+          <div><dt>Horarios</dt><dd data-dato="horarios"></dd></div>
+          <div><dt>WhatsApp</dt><dd data-dato="whatsapp"></dd></div>
+          <div><dt>Instagram</dt><dd data-dato="instagram"></dd></div>
+        </dl>
+      </div>
+      <a class="map" data-mapa href="#ubicacion">
+        <svg viewBox="0 0 700 620" role="img" aria-label="Mapa esquemático: Virtual Race sobre Azcuénaga, cerca de Santa María de Oro">
+          <g class="blocks">
+            <path d="M-20-20H470L424 150 392 262 372 268-20 272Z"/><path d="M560-20H720V256L446 262 470 170Z"/>
+            <path d="M-20 384 300 376 226 640H-20Z"/><path d="M372 374 720 366V640H296Z"/>
+          </g>
+          <g class="lots"><path d="M90-20V270M210-20V268M320-20 306 266M-20 120H430M600-20 580 258M480 120H720M100 382V640M-20 500H262M500 370 480 640M620 368V640M336 500H720"/></g>
+          <path class="median" d="M-20 326 270 321M420 318 720 312"/>
+          <path class="route" pathLength="1" d="M720 345 392 351 372 345 196 349 176 335V226"/>
+          <g class="pin" transform="translate(176 196)"><circle r="46"/><circle r="30"/><svg x="-24" y="-14" width="48" height="27"><use href="#vr"/></svg></g>
+          <text x="500" y="298">Azcuénaga</text>
+          <text transform="translate(478 150) rotate(-73)" x="0" y="0">Sta. María de Oro</text>
+        </svg>
+        <span class="map-go">Cómo llegar <small>Abre Google Maps</small></span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <svg class="foot-line" viewBox="0 280 1211 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <use href="#vr" x="400" y="304" width="402" height="224"/>
+    <path d="M-1500 342.5H416M762 506H2700"/>
+  </svg>
+  <div class="wrap foot-grid">
+    <p class="foot-name">VIRTUAL RACE<span>ENTRÁ AL CIRCUITO VIRTUAL.</span></p>
+    <nav aria-label="Pie de página">
+      <a href="#experiencia">Experiencia</a><a href="#simuladores">Simuladores</a><a href="#planes">Planes</a><a href="#galeria">Galería</a><a href="#ubicacion">Ubicación</a><a data-instagram href="#ubicacion">Instagram</a>
+    </nav>
+  </div>
+  <div class="wrap foot-end">
+    <!-- Quitar esta línea cuando el sitio pase a ser oficial -->
+    <p>Propuesta conceptual. No es el sitio oficial de Virtual Race.</p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Galería ampliada">
+  <button class="lb-x" id="lbX" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+  <button class="lb-nav lb-p" id="lbP" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 4 8 12 15 20"/></svg></button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><span id="lbN"></span></figcaption></figure>
+  <button class="lb-nav lb-n" id="lbNx" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 4 16 12 9 20"/></svg></button>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/transitions.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>

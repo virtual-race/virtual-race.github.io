@@ -1,0 +1,116 @@
+/* Todo lo oculto depende de .js: sin JavaScript la página se ve completa */
+.loader{display:none}
+.js .loader{position:fixed;inset:0;z-index:100;display:block;background:var(--black);transition:opacity .55s ease .05s,visibility 0s .6s}
+.js .loader svg{width:100%;height:100%}
+.js .ready .loader,.js body.ready .loader{opacity:0;visibility:hidden;pointer-events:none}
+.loader-line path{stroke:#B9F6FA;stroke-width:6;stroke-dasharray:1.02;stroke-dashoffset:1.02;animation:draw 1.15s cubic-bezier(.6,.05,.25,1) forwards;filter:drop-shadow(0 0 10px rgb(0 217 255/.6))}
+.loader-line path:nth-child(2){animation-delay:.25s}
+.loader-line path:nth-child(3){animation-delay:.7s;animation-duration:.5s}
+.loader-fill{opacity:0;animation:fadein .5s .95s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+
+/* Hero: la sala se enciende como un tubo LED */
+.js .hero-off{opacity:1}
+.js .ready .hero-off{animation:led-on 1.5s .15s linear forwards}
+@keyframes led-on{0%{opacity:1}9%{opacity:.35}13%{opacity:.95}24%{opacity:.9}28%{opacity:.25}34%{opacity:.7}100%{opacity:0}}
+.led-halo{stroke:rgb(0 160 255/.26);stroke-width:64;stroke-dasharray:150 850;animation:pulse 6.5s linear infinite}
+.led-core{stroke:#dffbff;stroke-width:9;stroke-dasharray:110 890;stroke-dashoffset:-20;animation:pulse2 6.5s linear infinite}
+@keyframes pulse{from{stroke-dashoffset:150}to{stroke-dashoffset:-850}}
+@keyframes pulse2{from{stroke-dashoffset:130}to{stroke-dashoffset:-870}}
+.js .hero .ln>span{transform:translateY(112%)}
+.js .hero-in{opacity:0;transform:translateY(18px)}
+.js .ready .hero .ln>span{transform:none;transition:transform 1.15s var(--ease) .5s}
+.js .ready .hero .ln+.ln>span{transition-delay:.62s}
+.js .ready .hero-in{opacity:1;transform:none;transition:opacity .9s ease .75s,transform .9s var(--ease) .75s}
+.js .ready .hero-foot{transition-delay:1.05s}
+.hud-scroll i{animation:drop 2.4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes drop{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+/* Aparición al hacer scroll */
+.js .lines .ln>span{transform:translateY(112%);transition:transform 1.05s var(--ease)}
+.js .lines .ln:nth-child(2)>span{transition-delay:.1s}.js .lines .ln:nth-child(3)>span{transition-delay:.2s}
+.js .lines.in .ln>span{transform:none}
+.js .fade{opacity:0;transition:opacity 1s ease .15s}
+.js .fade.in{opacity:1}
+/* La foto se descubre en el ángulo de la V y pasa de apagada a encendida */
+.js .wipe{clip-path:polygon(100% 0,100% 0,100% calc(100% - 120px),100% 100%,100% 100%);transition:clip-path 1.5s cubic-bezier(.7,0,.15,1)}
+.js .wipe img{filter:brightness(.2);transition:filter 1.3s ease .9s}
+.js .wipe.in{clip-path:polygon(0 0,100% 0,100% calc(100% - 120px),calc(100% - 60px) 100%,0 100%)}
+.js .wipe.in img{filter:none}
+.js .intro-hex path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease .4s}
+.js .intro-hex.in path{stroke-dashoffset:0}
+.js .draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.7s cubic-bezier(.5,0,.2,1)}
+.js .draw .hot{transition-delay:.7s}
+.js .draw.in path{stroke-dashoffset:0}
+.js .pillar:nth-child(2) path{transition-delay:.2s}.js .pillar:nth-child(3) path{transition-delay:.4s}
+.js .route{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.5,0,.2,1) .5s}
+.js .map.in .route{stroke-dashoffset:0}
+.pin circle:first-child{animation:ping 2.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.9);opacity:0}}
+.lb[open] figure img{animation:fadein .35s both}
+.lb[open]{animation:fadein .25s both}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .loader,.js .hero-off,.hero-leds{display:none}
+  .js .hero .ln>span,.js .lines .ln>span,.js .hero-in{transform:none;opacity:1}
+  .js .fade{opacity:1}
+  .js .wipe{clip-path:polygon(0 0,100% 0,100% calc(100% - 120px),calc(100% - 60px) 100%,0 100%)}
+  .js .wipe img{filter:none}
+  .js .intro-hex path,.js .draw path,.js .route{stroke-dashoffset:0}
+}
+
+/* ---------- Skeletons ---------- */
+@property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
+.map{isolation:isolate}
+.sk{position:absolute;inset:0;z-index:4;--p:-14%;pointer-events:none}
+.sk-body{position:absolute;inset:0;overflow:hidden;background:#07111b;clip-path:polygon(calc(var(--p) + 14%) 0,115% 0,115% 100%,var(--p) 100%)}
+.sk svg,.wf svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgb(73 236 255/.3);stroke-width:1}
+.sk path,.wf path{vector-effect:non-scaling-stroke}
+.sk:not(.live) svg{opacity:.35}
+.sk-shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgb(73 236 255/.17) 50%,transparent 62%);transform:translateX(-100%);animation:shine 1.25s cubic-bezier(.5,0,.4,1) infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.sk-bars{position:absolute;left:clamp(20px,2.4vw,40px);right:22%;bottom:clamp(22px,2.4vw,40px);display:grid;gap:11px}
+.sk-bars b{height:12px;background:rgb(130 163 190/.26)}
+.sk-bars b:first-child{width:44%;height:24px;background:rgb(73 236 255/.24)}
+.sk-bars b:last-child{width:72%}
+/* filo de luz que materializa la foto */
+.sk-edge{position:absolute;inset:0;opacity:0;background:linear-gradient(var(--glow),#fff,var(--glow));clip-path:polygon(calc(var(--p) + 13.6%) 0,calc(var(--p) + 14% + 4px) 0,calc(var(--p) + 4px) 100%,calc(var(--p) - .4%) 100%)}
+.sk.done{animation:sk-wipe .95s cubic-bezier(.65,0,.2,1) forwards;filter:drop-shadow(0 0 14px rgb(0 217 255/.75))}
+.sk.done .sk-edge{opacity:1}
+@keyframes sk-wipe{from{--p:-14%}to{--p:104%}}
+.card:has(.sk:not(.done)) img,.gal-grid button:has(.sk:not(.done)) img{transform:scale(1.12)}
+
+/* ---------- Transición entre secciones ---------- */
+.warp{position:fixed;inset:0;z-index:35;visibility:hidden;pointer-events:none;--p:-24%}
+.warp-in{position:absolute;inset:0;background:linear-gradient(160deg,var(--night),var(--black) 70%)}
+.warp-sk{position:absolute;inset:0;overflow:hidden}
+.wb,.wf{position:absolute;display:block}
+.wb{background:rgb(130 163 190/.15)}
+.wf{background:#07111b;border:1px solid rgb(73 236 255/.22)}
+.wf svg{stroke:rgb(73 236 255/.24)}
+.warp-edge{position:absolute;inset:0;background:linear-gradient(var(--cyan),#fff 50%,var(--cyan))}
+.warp.cover,.warp.leave{visibility:visible;pointer-events:auto}
+.warp.cover{animation:warp-in .54s cubic-bezier(.7,0,.2,1) forwards}
+.warp.cover .warp-in{clip-path:polygon(0 0,calc(var(--p) + 24%) 0,var(--p) 100%,0 100%)}
+.warp.leave{animation:warp-out .62s cubic-bezier(.7,0,.2,1) forwards}
+.warp.leave .warp-in{clip-path:polygon(calc(var(--p) + 24%) 0,125% 0,125% 100%,var(--p) 100%)}
+.warp .warp-edge{clip-path:polygon(calc(var(--p) + 24% - 3px) 0,calc(var(--p) + 24% + 3px) 0,calc(var(--p) + 3px) 100%,calc(var(--p) - 3px) 100%)}
+.warp-glow{position:absolute;inset:0;filter:blur(26px);opacity:.7}
+.warp-glow i{position:absolute;inset:0;background:var(--cyan);clip-path:polygon(calc(var(--p) + 22%) 0,calc(var(--p) + 26%) 0,calc(var(--p) + 2%) 100%,calc(var(--p) - 2%) 100%)}
+@keyframes warp-in{from{--p:-26%}to{--p:102%}}
+@keyframes warp-out{from{--p:-26%}to{--p:102%}}
+/* Lightbox: cada foto entra desde el lado al que se avanza */
+.lb[open] figure img{animation:lb-r .6s cubic-bezier(.65,0,.2,1) both}
+.lb[open] figure img.back{animation-name:lb-l}
+@keyframes lb-r{from{clip-path:polygon(100% 0,100% 0,100% 100%,112% 100%);transform:translateX(34px)}to{clip-path:polygon(-14% 0,100% 0,100% 100%,0 100%);transform:none}}
+@keyframes lb-l{from{clip-path:polygon(0 0,0 0,-14% 100%,0 100%);transform:translateX(-34px)}to{clip-path:polygon(0 0,114% 0,100% 100%,0 100%);transform:none}}
+@media(prefers-reduced-motion:reduce){.lb[open] figure img{animation:none!important}}
+
+/* Torneo: la línea une los pasos uno por uno */
+.js .steps li::after{transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.6,0,.2,1) .4s}
+.js .steps li:nth-child(2)::after{transition-delay:1s}
+.js .steps.in li::after{transform:none}
+@media(prefers-reduced-motion:reduce){.js .steps li::after{transform:none}}
