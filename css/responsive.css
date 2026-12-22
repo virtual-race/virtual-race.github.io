@@ -35,7 +35,7 @@
 @media(max-width:760px){
   .plans-grid{grid-template-columns:1fr;grid-template-rows:none}
   .plan-cumple{grid-row:auto;aspect-ratio:.8}.plan-ps5,.plan-vr{aspect-ratio:1.02}
-  .visor{width:96%;height:62%;right:2%;top:4%}
+  .plan-vr .duo img{object-position:84% 0}.plan-vr .duo img+img{object-position:38% 0}
   .plans .card,.cup-text .btn,.plan-cumple .btn{width:100%}
   :root{--gut:24px;--sec:104px}
   body{font-size:16.5px}
