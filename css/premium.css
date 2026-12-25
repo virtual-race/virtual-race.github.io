@@ -84,3 +84,4 @@ canvas.live{opacity:1!important}
   .gl-hero .hero-run{height:200vh}
 }
 @media(prefers-reduced-motion:reduce){.sound,.aim{display:none}}
+@media(min-width:961px) and (max-width:1140px){.brand span{display:none}}
