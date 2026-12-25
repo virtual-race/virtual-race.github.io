@@ -13,14 +13,15 @@
 <meta property="og:site_name" content="Virtual Race">
 <meta property="og:title" content="Virtual Race. No es solo una carrera.">
 <meta property="og:description" content="Velocidad, precisión y adrenalina. Simuladores de carreras en Luján de Cuyo, Mendoza.">
-<!-- Si cambia el dominio, actualizar esta URL -->
+<!-- Al publicar en el dominio final, og:image tiene que ser una URL absoluta -->
 <meta property="og:image" content="https://virtual-race.github.io/assets/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=2">
-<link rel="stylesheet" href="css/animations.css?v=2">
-<link rel="stylesheet" href="css/responsive.css?v=2">
+<link rel="stylesheet" href="css/styles.css?v=4">
+<link rel="stylesheet" href="css/animations.css?v=4">
+<link rel="stylesheet" href="css/responsive.css?v=4">
+<link rel="stylesheet" href="css/premium.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -75,12 +76,16 @@
     <a href="#ubicacion">Ubicación</a>
     <a class="btn btn-line" data-reserva href="#ubicacion">Reservar experiencia</a>
   </nav>
+  <div class="nav-end">
+  <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Encender sonido" hidden><i></i><i></i><i></i><i></i></button>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
 </header>
 
 <main id="contenido">
 
   <!-- 01 HERO -->
+  <div class="hero-run" id="heroRun">
   <section class="hero" id="inicio">
     <div class="hero-media" id="heroMedia" aria-hidden="true">
       <picture>
@@ -89,6 +94,8 @@
       </picture>
       <svg class="hero-leds leds-d" viewBox="0 600 2422 1540" preserveAspectRatio="xMidYMid slice"><use class="led-halo" href="#leds"/><use class="led-core" href="#leds"/></svg>
       <svg class="hero-leds leds-m" viewBox="330 300 1250 2700" preserveAspectRatio="xMidYMid slice"><use class="led-halo" href="#leds"/><use class="led-core" href="#leds"/></svg>
+      <canvas id="heroGL"></canvas>
+      <img class="hero-depth" src="assets/images/hero-depth.png" alt="">
       <div class="hero-off"></div>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
@@ -111,6 +118,7 @@
       <span class="hud-sector">Largada</span>
     </div>
   </section>
+  </div>
 
   <div class="course" id="course">
     <svg class="racing-line" id="racingLine" aria-hidden="true"><path class="rl-base"/><path class="rl-glow"/><path class="rl-core"/><circle class="rl-head" r="4"/></svg>
@@ -123,7 +131,7 @@
         </figure>
         <div class="intro-text">
           <h2 class="lines"><span class="ln"><span>EL MUNDO REAL.</span></span> <span class="ln"><span>UNA NUEVA</span></span> <span class="ln"><span>DIMENSIÓN.</span></span></h2>
-          <p class="lead fade">Sentí cada curva, dominá cada trazada y llevá tu pasión por las carreras a otro nivel.</p>
+          <p class="lead fade scrub">Sentí cada curva, dominá cada trazada y llevá tu pasión por las carreras a otro nivel.</p>
         </div>
         <svg class="intro-hex" viewBox="0 0 420 260" aria-hidden="true"><path pathLength="1" d="M0 130H70L105 69H175L210 130 175 191H105L70 130M210 130H280L315 69H385L420 130M210 130 245 191 210 252H140L105 191M280 130 315 191H385"/></svg>
       </div>
@@ -148,6 +156,7 @@
           <div class="card-text"><span class="num" aria-hidden="true">03</span><div><h3>LA PISTA</h3><p>La vista del piloto, de frente. Lo único que queda es encontrar la trazada.</p></div></div>
         </article>
         </div>
+        <div class="sims-bar" aria-hidden="true"><i></i></div>
       </div>
     </section>
 
@@ -155,6 +164,7 @@
     <section class="exp" id="experiencia">
       <div class="wrap">
         <h2 class="lines"><span class="ln"><span>MÁS QUE CONDUCIR.</span></span> <span class="ln"><span>ES SENTIRLO.</span></span></h2>
+        <div class="exp-stage" aria-hidden="true"><canvas id="rigGL"></canvas></div>
         <div class="pillars">
           <article class="pillar draw">
             <svg viewBox="0 0 200 150" aria-hidden="true"><path pathLength="1" d="M8 12H192V138H8Z"/><path pathLength="1" d="M40 34H160V104H40Z"/><path pathLength="1" d="M70 52H130V84H70Z"/><path pathLength="1" class="hot" d="M8 138 92 84M192 138 108 84"/><path pathLength="1" d="M8 12 70 52M192 12 130 52"/></svg>
@@ -235,6 +245,7 @@
   <!-- 06 LLAMADO A LA ACCIÓN -->
   <section class="cta" id="correr">
     <canvas id="track" aria-hidden="true"></canvas>
+    <canvas id="trackGL" aria-hidden="true"></canvas>
     <div class="cta-body wrap">
       <h2 class="lines"><span class="ln"><span>¿ESTÁS LISTO</span></span> <span class="ln"><span>PARA CORRER?</span></span></h2>
       <p class="lead fade">Tu próxima experiencia comienza acá.</p>
@@ -298,10 +309,16 @@
   <button class="lb-nav lb-n" id="lbNx" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 4 16 12 9 20"/></svg></button>
 </dialog>
 
-<script src="js/config.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
-<script src="js/transitions.js?v=2"></script>
-<script src="js/interactions.js?v=2"></script>
-<script src="js/gallery.js?v=2"></script>
+<script src="js/vendor/three-lenis.min.js?v=4" defer></script>
+<script src="js/config.js?v=4" defer></script>
+<script src="js/main.js?v=4" defer></script>
+<script src="js/stage.js?v=4" defer></script>
+<script src="js/transitions.js?v=4" defer></script>
+<script src="js/interactions.js?v=4" defer></script>
+<script src="js/gallery.js?v=4" defer></script>
+<script src="js/hero3d.js?v=4" defer></script>
+<script src="js/rig3d.js?v=4" defer></script>
+<script src="js/track3d.js?v=4" defer></script>
+<script src="js/premium.js?v=4" defer></script>
 </body>
 </html>

@@ -1,0 +1,86 @@
+/* Capa premium. Depende de clases que agrega el JS: sin él, la web queda como estaba */
+html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important}
+canvas.live{opacity:1!important}
+
+/* Hero: escena fija mientras la cámara acelera */
+#heroGL{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}
+.hero-depth{display:none}
+.gl-hero .hero-run{height:230vh}
+.gl-hero .hero{position:sticky;top:0;height:100vh;height:100svh}
+.gl-hero .hero-media{inset:0;transform:none!important}
+.gl-hero .hero-leds{display:none}
+.hero-body,.hud{will-change:transform,opacity}
+
+/* Introducción */
+.scrub.on span{transition:opacity .25s linear}
+.scrub{color:#e6eef4}
+
+/* Simuladores: recorrido horizontal */
+.sims-bar{display:none}
+.run .sims{padding-block:0}
+.run .sims-grid{position:sticky;top:0;height:100vh;display:flex;align-items:center;gap:3.2vw;max-width:none;overflow:clip;--x:0px}
+.run .sims h2{flex:none;width:39vw;align-self:center;padding:0;font-size:clamp(3rem,min(6.1vw,12vh),7.4rem)}
+.run .sims h2,.run .sims .cards{transform:translate3d(var(--x),0,0);will-change:transform}
+.run .sims .cards{display:flex;gap:3.2vw;flex:none}
+.run .sims .card{flex:none;height:min(70vh,46vw);width:58vw;aspect-ratio:auto}
+.run .sims .card-b{width:42vw}
+.run .sims .card img{width:116%;left:-8%;max-width:none;transform:translate3d(var(--px,0),0,0)!important;transition:filter .6s}
+.run .sims .card h3{font-size:clamp(1.9rem,2.9vw,3.2rem)}
+.run .sims .card-text p{font-size:1.12rem}
+.run .sims-bar{display:block;position:absolute;left:var(--gut);right:var(--gut);bottom:5.5vh;height:2px;background:rgb(130 147 164/.22)}
+.sims-bar i{position:absolute;inset:0;background:var(--glow);box-shadow:0 0 16px var(--cyan);transform:scaleX(0);transform-origin:left}
+
+/* Experiencia: el simulador acompaña al texto */
+.exp-stage{display:none}
+.gl .exp .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:3vw}
+.gl .exp h2{grid-column:1/3;position:relative;z-index:1}
+.gl .exp-stage{display:block;grid-column:2;grid-row:2;position:sticky;top:9vh;height:84vh;margin-right:calc(var(--gut)*-1);margin-left:-8vw}
+#rigGL{width:100%;height:100%;opacity:0;transition:opacity .9s;-webkit-mask:linear-gradient(90deg,transparent,#000 16%),linear-gradient(transparent,#000 8%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 16%),linear-gradient(transparent,#000 8%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.gl .pillars{grid-column:1;grid-row:2;grid-template-columns:1fr;gap:0;margin-top:0;position:relative;z-index:1}
+.gl .pillar{min-height:78vh;padding:0!important;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .6s}
+.gl .pillar.now{opacity:1}
+.gl .pillar+.pillar::before,.gl .pillar svg{display:none}
+.gl .pillar h3{font-size:clamp(2rem,3.5vw,3.9rem);letter-spacing:-.04em;flex-direction:column;gap:14px}
+.gl .pillar h3 .num{font-size:clamp(1.5rem,1.9vw,2.1rem);letter-spacing:0}
+.gl .pillar p{font-size:clamp(1.05rem,1.3vw,1.3rem);margin-top:18px}
+
+/* Cierre */
+#trackGL{opacity:0;transition:opacity .8s}
+.cta #track{display:block}.gl .cta #track{display:none}
+.gl .cta{min-height:112vh}
+.gl .cta::after{background:radial-gradient(44% 27% at 50% 43%,rgb(5 7 11/.86),transparent 100%),linear-gradient(var(--black),transparent 16%,transparent 84%,var(--black))}
+
+/* Volumen al pasar el mouse */
+.tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}
+.btn,.sound{transition:color .35s,background-color .35s,translate .45s var(--ease)}
+
+/* Mira del cursor */
+.aim{position:fixed;left:0;top:0;z-index:50;pointer-events:none;opacity:0;transition:opacity .3s}
+.aim.on{opacity:1}
+.aim i{position:absolute;width:38px;height:38px;left:-19px;top:-19px;border:1.5px solid rgb(73 236 255/.55);border-radius:50%;transition:transform .4s var(--ease),background-color .3s,border-color .3s}
+.aim b{position:absolute;left:0;top:0;translate:-50% -50%;font:600 1.05rem/1 var(--tech);color:var(--black);opacity:0;transition:opacity .25s}
+.aim.hot i{transform:scale(1.45);border-color:var(--glow)}
+.aim.see i{transform:scale(2);background:var(--glow)}.aim.see b{opacity:1}
+.nav:hover~.aim i{border-color:transparent}
+
+/* Sonido */
+.sound{position:relative;display:flex;align-items:center;gap:3px;height:46px;padding:0 10px;--rev:.25}
+.sound[hidden]{display:none}
+.sound i{width:3px;height:20px;background:#d5dfe7;transform:scaleY(.18);transition:transform .15s,background-color .3s}
+.sound[aria-pressed=true] i{background:var(--glow);animation:eq .7s ease-in-out infinite alternate}
+.sound i:nth-child(2){animation-delay:-.5s!important}.sound i:nth-child(3){animation-delay:-.23s!important}.sound i:nth-child(4){animation-delay:-.61s!important}
+@keyframes eq{from{transform:scaleY(.16)}to{transform:scaleY(var(--rev))}}
+.nav-end{display:flex;align-items:center;gap:6px}
+@media(min-width:961px){.nav-links{margin-left:auto;margin-right:18px}}
+.gl .cta-body{padding-block:60px 150px}
+
+@media(max-width:960px){
+  .nav-end{position:relative;z-index:2}
+  .gl .exp .wrap{display:block}
+  .gl .exp-stage{top:58px;height:46vh;height:46svh;margin:20px calc(var(--gut)*-1) 0;z-index:2;background:linear-gradient(#070d15 82%,transparent)}
+  #rigGL{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);-webkit-mask-composite:source-over;mask-composite:add}
+  .gl .pillar{min-height:58vh;justify-content:flex-start;padding-top:5vh!important}
+  .gl .pillar h3{font-size:clamp(2rem,9vw,3rem);gap:8px}
+  .gl-hero .hero-run{height:200vh}
+}
+@media(prefers-reduced-motion:reduce){.sound,.aim{display:none}}

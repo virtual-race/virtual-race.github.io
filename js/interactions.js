@@ -8,6 +8,8 @@
   /* Parallax del hero y de las fotos marcadas con data-parallax */
   const media = $('#heroMedia'), pics = [...document.querySelectorAll('[data-parallax]')];
   let mx = 0, my = 0, cx = 0, cy = 0, moving = false;
+  VR.pointer = { x: 0, y: 0, live: false };   // la usan las escenas 3D
+  if (fine) addEventListener('pointermove', e => { VR.pointer.x = e.clientX / innerWidth - .5; VR.pointer.y = e.clientY / innerHeight - .5; VR.pointer.live = true; }, { passive: true });
   const paint = () => {
     cx += (mx - cx) * .07; cy += (my - cy) * .07;
     if (scrollY < innerHeight) media.style.transform = `translate3d(${-cx * 16}px,${-cy * 10 + scrollY * .16}px,0) scale(${1 + scrollY / innerHeight * .07})`;
@@ -90,6 +92,7 @@
   const size = new ResizeObserver(build);
   size.observe(course);
 
+  if (VR.gl) return;                 // con WebGL manda track3d.js; esto es el respaldo
   /* Circuito 3D: trazado propio, no reproduce ninguna pista real */
   const cv = $('#track'), g = cv.getContext('2d');
   const P = [[-7, 1.5], [-6.2, -2.4], [-3.4, -3.6], [-1.6, -1.4], [.8, -1.2], [2, -3.8], [5.6, -4], [7.2, -1.4], [5, .4], [6.4, 2.8], [3.4, 4.2], [.4, 2.2], [-2.4, 4], [-5.4, 3.8]];

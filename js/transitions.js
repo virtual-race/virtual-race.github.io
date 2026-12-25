@@ -56,8 +56,9 @@
   };
   let busy = false;
   const jump = el => {
+    if (VR.lenis) { VR.lenis.scrollTo(el.id === 'inicio' ? 0 : el, { immediate: true, force: true }); }
     root.style.scrollBehavior = 'auto';
-    el.id === 'inicio' ? scrollTo(0, 0) : el.scrollIntoView();
+    if (!VR.lenis) el.id === 'inicio' ? scrollTo(0, 0) : el.scrollIntoView();
     try { history.replaceState(null, '', '#' + el.id); } catch { /* visor sin historial */ }
   };
   document.addEventListener('click', async e => {
@@ -67,7 +68,7 @@
     if (!el) return;
     e.preventDefault();
     if (busy) return;
-    if (Math.abs(el.getBoundingClientRect().top) < innerHeight * .3) { el.scrollIntoView(); return; }
+    if (Math.abs(el.getBoundingClientRect().top) < innerHeight * .3) { VR.lenis ? VR.lenis.scrollTo(el) : el.scrollIntoView(); return; }
     busy = true;
     paint(el.id);
     warp.className = 'warp cover';
